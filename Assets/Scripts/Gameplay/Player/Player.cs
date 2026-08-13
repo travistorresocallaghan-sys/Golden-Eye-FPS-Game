@@ -25,7 +25,7 @@ public class Player : MonoBehaviour
     private void OnMove(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
         m_moveDirection = context.ReadValue<Vector2>();
-        Debug.Log(m_moveDirection);
+        //Debug.Log(m_moveDirection);
 
         // Move in move direction
         GetComponent<CharacterPhysics>().Velocity = m_moveDirection;

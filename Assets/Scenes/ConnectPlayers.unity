@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &52429667 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7196842983825365556, guid: aab775f5a7215114d91cf72e016778aa, type: 3}
+  m_PrefabInstance: {fileID: 1761499856}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &104983970
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,6 +441,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &171691291 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7196842983825365556, guid: aab775f5a7215114d91cf72e016778aa, type: 3}
+  m_PrefabInstance: {fileID: 8058114696484666625}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &343633123
 GameObject:
   m_ObjectHideFlags: 0
@@ -1325,15 +1335,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56baad281e467df4890c82a4a85ae5dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Ui::Ui.ConnectPlayersController
+  m_sceneNameAfterConnection: Testing
   m_leftArrow: {fileID: 1468104205}
   m_rightArrow: {fileID: 1026387006}
   m_playerCountText: {fileID: 1051624207}
   m_playerCountPanel: {fileID: 130738485}
   m_connectPlayersPanel: {fileID: 131055622}
+  m_playerUis:
+  - {fileID: 2004359373}
+  - {fileID: 52429667}
+  - {fileID: 2111647748}
+  - {fileID: 171691291}
+  m_playerIndexToConnect: 0
+  m_dotsText: {fileID: 0}
+  m_dotChangeTime: 0.75
   m_playerCount: 1
   m_maxPlayersCount: 4
   m_navigateInputName: Move
   m_confirmInputName: SpaceKey
+  m_connectPlayerInputName: Jump
   m_inputType: 0
 --- !u!1 &1381940290
 GameObject:
@@ -1764,6 +1784,104 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 9030341887203354628, guid: aab775f5a7215114d91cf72e016778aa, type: 3}
   m_PrefabInstance: {fileID: 1761499856}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1850809575
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1850809576}
+  - component: {fileID: 1850809577}
+  - component: {fileID: 1850809578}
+  m_Layer: 0
+  m_Name: PlayerConfigManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1850809576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850809575}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 434.55032, y: 259.92563, z: -654.58856}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1850809577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850809575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a33f18661216053489b1fa27d88a9509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Multiplayer::PlayerConfigManager
+  m_playerActionAsset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_inputManager: {fileID: 1850809578}
+  m_playerConfigPrefab: {fileID: 708059377872434530, guid: 9aa85618d60a7a548b5887226c782f37, type: 3}
+  m_playerConfigs: []
+--- !u!114 &1850809578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850809575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621567455fd1c4ceb811cc8a00b6a1a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInputManager
+  m_NotificationBehavior: 0
+  m_MaxPlayerCount: 4
+  m_AllowJoining: 0
+  m_JoinBehavior: 2
+  m_PlayerJoinedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_PlayerLeftEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_JoinAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: 
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: bce15a6f-6c14-4a58-9b0e-8494a24133ae
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  m_PlayerPrefab: {fileID: 0}
+  m_SplitScreen: 1
+  m_MaintainAspectRatioInSplitScreen: 1
+  m_FixedNumberOfSplitScreens: -1
+  m_SplitScreenRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!1 &2004359373 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7196842983825365556, guid: aab775f5a7215114d91cf72e016778aa, type: 3}
+  m_PrefabInstance: {fileID: 1173376925}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2102317784
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1872,6 +1990,11 @@ PrefabInstance:
 --- !u!224 &2102317785 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 9030341887203354628, guid: aab775f5a7215114d91cf72e016778aa, type: 3}
+  m_PrefabInstance: {fileID: 2102317784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2111647748 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7196842983825365556, guid: aab775f5a7215114d91cf72e016778aa, type: 3}
   m_PrefabInstance: {fileID: 2102317784}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8058114696484666625
@@ -1989,3 +2112,4 @@ SceneRoots:
   - {fileID: 160557541}
   - {fileID: 104983971}
   - {fileID: 130070812}
+  - {fileID: 1850809576}

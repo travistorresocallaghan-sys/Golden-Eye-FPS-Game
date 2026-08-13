@@ -55,7 +55,11 @@ namespace Core
 
         private void OnDestroy()
         {
-            m_actions.Disable();
+            if (Instance == this)
+            {
+                m_actions.Disable();
+            }
+
         }
 
         //////////////////////////////////////////////////

@@ -1,13 +1,18 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using UnityEngine.InputSystem;
 using Core;
+using System.Collections.Generic;
+using TMPro;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Ui
 {
     public class ConnectPlayersController : MonoBehaviour
     {
+        [SerializeField] private string m_sceneNameAfterConnection;
+
         [Header("References")]
         [SerializeField] private Image m_leftArrow;
         [SerializeField] private Image m_rightArrow;
@@ -16,6 +21,14 @@ namespace Ui
         [SerializeField] private GameObject m_playerCountPanel;
         [SerializeField] private GameObject m_connectPlayersPanel;
 
+        [Header("Player Connect Ui")]
+        [SerializeField] private List<GameObject> m_playerUis = new();
+        [SerializeField] private int m_playerIndexToConnect = 0;
+        [Space]
+        [SerializeField] private TextMeshProUGUI m_dotsText;
+        [SerializeField] private float m_dotChangeTime = 0.75f;
+        private float m_dotTimer = 0f;
+
         [Header("Player Count Info")]
         [SerializeField] private int m_playerCount = 1;
         [SerializeField] private int m_maxPlayersCount = 4;
@@ -23,7 +36,10 @@ namespace Ui
         [Header("Input")]
         [SerializeField] private string m_navigateInputName;
         [SerializeField] private string m_confirmInputName;
+        [Space]
+        [SerializeField] private string m_connectPlayerInputName;
         [SerializeField] private InputManager.EInputEventType m_inputType = InputManager.EInputEventType.Started;
+ 
 
         private void Start()
         {
@@ -33,6 +49,16 @@ namespace Ui
             InputManager.Instance.AddListenerToInput(m_navigateInputName, OnInputReceived, m_inputType);
             InputManager.Instance.AddListenerToInput(m_confirmInputName, OnPlayerCountConfirmed, m_inputType);
         }
+
+        private void Update()
+        {
+            // Only update if on Connect Players screen
+            if (m_connectPlayersPanel.activeInHierarchy == false)
+                return;
+
+            UpdateLoadingDots();
+        }
+
 
         private void OnDestroy()
         {
@@ -94,20 +120,81 @@ namespace Ui
             m_playerCountPanel.SetActive(false);
             m_connectPlayersPanel.SetActive(true);
 
+            m_maxPlayersCount = m_playerCount;
+
             // Remove listeners from previous panel
             InputManager.Instance.RemoveListener(m_navigateInputName, OnInputReceived, m_inputType);
             InputManager.Instance.RemoveListener(m_confirmInputName, OnPlayerCountConfirmed, m_inputType);
 
             // Add listeners for player connection panel
-            //InputManager.Instance.AddListenerToInput(m_)
+            InputManager.Instance.AddListenerToInput(m_connectPlayerInputName, OnNewPlayerConnected, m_inputType);
         }
 
-        public void OnNewPlayerConnected()
+        public void OnNewPlayerConnected(InputAction.CallbackContext context)
         {
-            Debug.Log("Player Connected!");
+            //Debug.Log("Player Connected!");
+
+            PlayerConfig config = PlayerConfigManager.Instance.CreatePlayerConfig();
+            Debug.Log(config.Id);
+
+            m_playerIndexToConnect++;
+
+            // If all players are connected, load next scene
+            if (m_playerIndexToConnect >= m_playerCount)
+            {
+                StartCoroutine(LoadNextScene());
+            }
 
         }
 
+        private IEnumerator LoadNextScene()
+        {
+            var asyncLoad = SceneManager.LoadSceneAsync(m_sceneNameAfterConnection);
+
+            // Wait until async scene is loaded
+            while (asyncLoad.isDone == false)
+            {
+                // Enable split screen, and transition to next scene
+                PlayerConfigManager.Instance.EnableSplitScreen();
+                yield return null;
+            }
+        }
+
+        private void UpdateLoadingDots()
+        {
+            // Timer logic
+            m_dotTimer += Time.deltaTime;
+            if (m_dotTimer < m_dotChangeTime)
+                return;
+
+            m_dotTimer = 0f;
+
+            // Hide loading dots for already loaded players
+            for (int i = 0; i < m_playerIndexToConnect; i++)
+            {
+                TextMeshProUGUI previousDots = GetDotsTextRenderer(m_playerUis[i]);
+                previousDots.text = "";
+            }
+
+            // Get Text Renderer of player being connected's UI
+            GameObject playerUi = m_playerUis[m_playerIndexToConnect];
+            playerUi.SetActive(true);
+            m_dotsText = GetDotsTextRenderer(playerUi);
+
+            // Update dot UI
+            m_dotsText.text = m_dotsText.text.Length switch
+            {
+                1 => "..",
+                2 => "...",
+                _ => ".",
+            };
+        }
+
+        private TextMeshProUGUI GetDotsTextRenderer(GameObject parentObject)
+        {
+            Transform dots = parentObject.transform.Find("WaitingText");
+            return dots.gameObject.GetComponent<TextMeshProUGUI>();
+        }
 
     }
 }
