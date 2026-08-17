@@ -6,6 +6,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Gameplay;
+using Multiplayer;
+
+/////////////////////////////////////
+// ConnectPlayersController.cs
+// Travis Torres-O'Callaghan
+/////////////////////////////////////
+//
+// Controls UI screen of player connection
+//
+//////////////////////////////////////////
 
 namespace Ui
 {
@@ -29,6 +40,10 @@ namespace Ui
         [SerializeField] private float m_dotChangeTime = 0.75f;
         private float m_dotTimer = 0f;
 
+        [Space]
+        [SerializeField] private Sprite m_keyboardSprite;
+        [SerializeField] private Sprite m_gamepadSprite;
+
         [Header("Player Count Info")]
         [SerializeField] private int m_playerCount = 1;
         [SerializeField] private int m_maxPlayersCount = 4;
@@ -39,7 +54,6 @@ namespace Ui
         [Space]
         [SerializeField] private string m_connectPlayerInputName;
         [SerializeField] private InputManager.EInputEventType m_inputType = InputManager.EInputEventType.Started;
- 
 
         private void Start()
         {
@@ -132,10 +146,35 @@ namespace Ui
 
         public void OnNewPlayerConnected(InputAction.CallbackContext context)
         {
-            //Debug.Log("Player Connected!");
+            // To Do: Check if player trying to connect is already connected
+            InputDevice device = context.control.device;
 
+            // Make sure device isn't already connected
+            for (int i = 0; i < m_playerIndexToConnect; i++)
+            {
+                // Player ids start at 1 instead of 0
+                int playerId = i + 1;
+            
+                // Don't allow a device to connect twice
+                if (PlayerConfigManager.Instance.GetPlayerConfig(playerId).Device == device)
+                {
+                    Debug.Log("Device is already connected");
+                    return;
+                }
+            }
+
+            // Update player image to be correct image for device
+            if (device is Keyboard)
+            {
+                SetPlayerSprite(m_keyboardSprite);
+            }
+            else if (device is Gamepad)
+            {
+                SetPlayerSprite(m_gamepadSprite);
+            }
+            
             PlayerConfig config = PlayerConfigManager.Instance.CreatePlayerConfig();
-            Debug.Log(config.Id);
+            config.Device = device;
 
             m_playerIndexToConnect++;
 
@@ -196,6 +235,19 @@ namespace Ui
             return dots.gameObject.GetComponent<TextMeshProUGUI>();
         }
 
+        private void SetPlayerSprite(Sprite sprite)
+        {
+            Image img = m_playerUis[m_playerIndexToConnect].GetComponent<Image>();
+
+            // Make player icon fully visible and white
+            img.color = new(255, 255, 255, 255);
+
+            // Set sprite
+            img.sprite = sprite;
+        }
     }
+
+
+
 }
 

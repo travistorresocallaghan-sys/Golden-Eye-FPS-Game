@@ -185,8 +185,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SharedScripts::InputManager
   m_actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  m_logAddedListeners: 1
-  m_logRemovedListeners: 1
+  m_logAddedListeners: 0
+  m_logRemovedListeners: 0
 --- !u!4 &130070812
 Transform:
   m_ObjectHideFlags: 0
@@ -1349,6 +1349,8 @@ MonoBehaviour:
   m_playerIndexToConnect: 0
   m_dotsText: {fileID: 0}
   m_dotChangeTime: 0.75
+  m_keyboardSprite: {fileID: 21300000, guid: 3acebed9616db4a46928aa6abb0d3f07, type: 3}
+  m_gamepadSprite: {fileID: 21300000, guid: d9d793e0ece43e34fbd4a1bc67b34874, type: 3}
   m_playerCount: 1
   m_maxPlayersCount: 4
   m_navigateInputName: Move
@@ -1832,7 +1834,6 @@ MonoBehaviour:
   m_playerActionAsset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_inputManager: {fileID: 1850809578}
   m_playerConfigPrefab: {fileID: 708059377872434530, guid: 9aa85618d60a7a548b5887226c782f37, type: 3}
-  m_playerConfigs: []
 --- !u!114 &1850809578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1869,7 +1870,7 @@ MonoBehaviour:
     m_Reference: {fileID: 0}
   m_PlayerPrefab: {fileID: 0}
   m_SplitScreen: 1
-  m_MaintainAspectRatioInSplitScreen: 1
+  m_MaintainAspectRatioInSplitScreen: 0
   m_FixedNumberOfSplitScreens: -1
   m_SplitScreenRect:
     serializedVersion: 2
