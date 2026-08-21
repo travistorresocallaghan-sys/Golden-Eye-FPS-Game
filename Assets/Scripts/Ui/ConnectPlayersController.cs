@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using Gameplay;
 using Multiplayer;
 
 /////////////////////////////////////
@@ -113,7 +112,6 @@ namespace Ui
         private void OnInputReceived(InputAction.CallbackContext context)
         {
             Vector2 navigationInput = context.ReadValue<Vector2>();
-            Debug.Log(navigationInput);
 
             // Use X-Coordinate to determine what to add to player count
             if (navigationInput.x > 0)
@@ -193,6 +191,9 @@ namespace Ui
             // Wait until async scene is loaded
             while (asyncLoad.isDone == false)
             {
+                // Remove input event for connecting device
+                InputManager.Instance.RemoveListener(m_connectPlayerInputName, OnNewPlayerConnected, m_inputType);
+
                 // Enable split screen, and transition to next scene
                 PlayerConfigManager.Instance.EnableSplitScreen();
                 yield return null;
@@ -221,12 +222,13 @@ namespace Ui
             m_dotsText = GetDotsTextRenderer(playerUi);
 
             // Update dot UI
-            m_dotsText.text = m_dotsText.text.Length switch
-            {
-                1 => "..",
-                2 => "...",
-                _ => ".",
-            };
+            if (m_dotsText.text.Length == 1)
+                m_dotsText.text = "..";
+            else if (m_dotsText.text.Length == 2)
+                m_dotsText.text = "...";
+            else
+                m_dotsText.text = ".";
+
         }
 
         private TextMeshProUGUI GetDotsTextRenderer(GameObject parentObject)
@@ -246,8 +248,5 @@ namespace Ui
             img.sprite = sprite;
         }
     }
-
-
-
 }
 

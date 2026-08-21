@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using Multiplayer;
+using Player;
 
 /////////////////////////////////////
 // GameplayManager.cs
@@ -93,23 +94,19 @@ namespace Gameplay
 
                 // Get player device
                 int plrId = i + 1;
+                
+                // Update object name
+                string name = $"Player{plrId}";
+                player.name = name;
+
                 InputDevice playerDevice = PlayerConfigManager.Instance.GetPlayerConfig(plrId).Device;
 
                 // Make sure that the only device paired to the PlayerInput is the player's device
                 PlayerInput input = player.GetComponent<PlayerInput>();
-                StartCoroutine(SetupPlayerInput(input, playerDevice));
 
-                // Update object name
-                string name = $"Player{plrId}";
-                player.name = name;
-            }
-        }
-
-        private IEnumerator SetupPlayerInput(PlayerInput inputComp, InputDevice device)
-        {
-            if (inputComp.user.valid == false)
-            {
-                yield return null;
+                // Set the input device for this player's movement FSM
+                FSM_PlayerMovement plrStateMachine = player.GetComponent<FSM_PlayerMovement>();
+                plrStateMachine.SetInputDevice(playerDevice);
             }
         }
 

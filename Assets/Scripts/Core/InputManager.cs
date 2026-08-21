@@ -28,7 +28,8 @@ namespace Core
         {
             Started,
             Updated,
-            Completed
+            Completed,
+            All // Started, Updated, and Completed. Makes code cleaner.
         }
 
         //////////////////////////////////////////////////
@@ -91,6 +92,11 @@ namespace Core
                 case EInputEventType.Completed:
                     m_actions[actionName].canceled += callback;
                     break;
+                case EInputEventType.All:
+                    m_actions[actionName].started += callback;
+                    m_actions[actionName].performed += callback;
+                    m_actions[actionName].canceled += callback;
+                    break;
             }
 
             // Log add message
@@ -127,6 +133,11 @@ namespace Core
                     m_actions[actionName].performed -= callback;
                     break;
                 case EInputEventType.Completed:
+                    m_actions[actionName].canceled -= callback;
+                    break;
+                case EInputEventType.All:
+                    m_actions[actionName].started -= callback;
+                    m_actions[actionName].performed -= callback;
                     m_actions[actionName].canceled -= callback;
                     break;
             }
