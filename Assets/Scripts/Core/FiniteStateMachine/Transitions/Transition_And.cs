@@ -33,6 +33,7 @@ namespace FSM
             }
 
             // Return if any transitions were unsuccessfully initialized
+            m_isInitialized = allSuccess;
             return allSuccess;
         }
 

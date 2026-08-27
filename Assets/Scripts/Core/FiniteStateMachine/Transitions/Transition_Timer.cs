@@ -22,6 +22,7 @@ namespace FSM
         {
             StartTimer(context.m_owner);
 
+            m_isInitialized = true;
             return true;
         }
 

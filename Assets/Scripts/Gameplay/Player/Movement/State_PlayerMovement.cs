@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Player;
 
 /////////////////////////////////////
 // State_PlayerMovement.cs
@@ -17,9 +16,9 @@ namespace Player
 {
     public class State_PlayerMovement : FSM_State
     {
-        // Dictionary of plr device : walkDir
-        private Dictionary<InputDevice, Vector2> m_walkDirectionsDictionary = new();
-
+        /////////////////////////////////
+        // Move() - Move plr in dir of input using walkSpeed and Player Component's moveDir
+        /////////////////////////////////
         protected void Move(FSM_PlayerMovement.PlayerContext plrContext, float walkSpeed)
         {
             if (plrContext.m_inputDevice == null)
@@ -28,88 +27,60 @@ namespace Player
                 Debug.LogWarning("No input device");
                 return;
             }
-            else if (m_walkDirectionsDictionary.ContainsKey(plrContext.m_inputDevice) == false)
-            {
-                // If player has no value in dictionary, add default value to dictionary
-                m_walkDirectionsDictionary.Add(plrContext.m_inputDevice, Vector2.zero);
 
-                return;
-            }
-            // Else if player already has a walkDir value, walk.
             Transform plrTransform = plrContext.m_owner.transform;
 
-            // Goals:
-            // 1[X] Log move direction
-            // 2[X] Move player position regardless of rotation/speed
-            // 3[X] Move player w/ correct speed
-            // 4[] Move player according to forward rotation of plr
-
             // Get walk dir from dictionary
-            Vector2 walkDir = m_walkDirectionsDictionary[plrContext.m_inputDevice];
+            Vector2 walkDir = plrContext.m_player.MoveDirection;
 
             // Get input direction from input & orientation (relative to player)        
             Vector3 moveDir = (plrTransform.right * walkDir.x) + (plrTransform.forward * walkDir.y);
             moveDir.Normalize();
             moveDir *= walkSpeed;
 
-            Debug.Log($"Move Dir: {moveDir}");
+            //Debug.Log($"Move Dir: {moveDir}");
 
             // NOTE: SimpleMove() is just Move() w/ gravity, and ignores Y-axis velocity
             bool onGround = plrContext.m_charController.SimpleMove(moveDir);
         }
 
-        protected void Look(FSM_PlayerMovement.PlayerContext plrContext, float rotSpeed)
+        /////////////////////////////////
+        // Look() - Rot cam vertically w/ input, and rot plr horizontally w/ input
+        /////////////////////////////////
+        protected void Look(FSM_PlayerMovement.PlayerContext plrContext)
         {
-            // Receive input
+            // TO DO:
 
-            // Rotate player based on input on X-axis
+            // Read input
+            Vector2 lookInput = plrContext.m_player.LookDirection;
 
-            // Rotate camera based on input on Y-axis
-
-        }
-
-        protected void OnMoveInput(InputAction.CallbackContext context)
-        {
-            Vector2 walkDir = context.ReadValue<Vector2>();
-            InputDevice plrDevice = context.control.device;
-
-            // Get device used by plr walking
-
-            // Update dictionary
-            if (m_walkDirectionsDictionary.ContainsKey(plrDevice))
+            float sensitivity = plrContext.m_player.CameraSensitivity;
+            if (plrContext.m_player.PlayerInputDevice as Gamepad != null)
             {
-                m_walkDirectionsDictionary[plrDevice] = walkDir;
-            }
-            else
-            {
-                m_walkDirectionsDictionary.Add(plrDevice, walkDir);
+
             }
 
-            //[X] 1. Make sure we can receive input
-            //[X] 2. Log direction we walk in
-            //[X] 3. Store walk direction for each plr
-            //[] 4. Walk in direction on update using base class Move()
-            //[] 5. Also call Look()
-        }
+            const float kMinCameraRotation = -90f;
+            const float kMaxCameraRotation = 90f;
 
-        //////////////////////
-        //// RemoveDeviceFromDictionary() - Remove an individual
-        //////////////////////
-        //protected void RemoveDeviceFromDictionary(InputDevice device)
-        //{
-        //    if (m_walkDirectionsDictionary.ContainsKey(device))
-        //    {
-        //        m_walkDirectionsDictionary.Remove(device);
-        //    }
-        //}
+            // Update vertical rotation
+            float camVerticalRot = plrContext.m_player.CameraVerticalRotation;
+            camVerticalRot -= lookInput.y;
+            plrContext.m_player.CameraVerticalRotation = Mathf.Clamp(camVerticalRot, kMinCameraRotation, kMaxCameraRotation);
 
-        ////////////////////
-        // OnDisable() - Clear dictionary
-        ////////////////////
-        private void OnDisable()
-        {
-            Debug.Log("Cleared dictionary");
-            m_walkDirectionsDictionary.Clear();
+            // Rotate plr vertically
+            //plrContext.m_camTransform.eulerAngles = Vector3.right * camVerticalRot;
+            Vector3 eulerAngles = plrContext.m_camTransform.eulerAngles;
+            eulerAngles.x = camVerticalRot;
+            plrContext.m_camTransform.eulerAngles = eulerAngles;
+
+            // Rotate plr (and camera since its a child of plr) horizontally
+            plrContext.m_owner.transform.Rotate(Vector3.up * lookInput.x);
+
+            // Make sure z is ALWAYS 0
+            eulerAngles = plrContext.m_camTransform.eulerAngles;
+            eulerAngles.z = 0;
+            plrContext.m_camTransform.eulerAngles = eulerAngles;
         }
     }
 }

@@ -20,7 +20,11 @@ namespace FSM
                 return false;
             }
 
-            return m_transitionToInverse.Initialize(context);
+            bool transitionInitSuccess = m_transitionToInverse.Initialize(context);
+            if (transitionInitSuccess)
+                m_isInitialized = true;
+
+            return m_isInitialized;
         }
 
 

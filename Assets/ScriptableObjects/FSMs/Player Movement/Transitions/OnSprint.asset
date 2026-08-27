@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182d3a0e7557c2444b01a6fe77eca737, type: 3}
+  m_Name: OnSprint
+  m_EditorClassIdentifier: Gameplay::Player.Transition_OnSprint
+  m_currentState: {fileID: 0}
+  m_transitionTo: {fileID: 11400000, guid: c37f248d29cd61244bbf10b1319fb8de, type: 2}
+  m_isReusable: 1
+  m_isInitialized: 0
+  m_priority: 0

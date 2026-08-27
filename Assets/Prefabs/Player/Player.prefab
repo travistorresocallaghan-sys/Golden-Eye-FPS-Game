@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1244616863319874897
+--- !u!1 &178999307813193183
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,38 +8,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4874833169480452058}
-  - component: {fileID: 3599990333262930328}
-  - component: {fileID: 342269265678149903}
+  - component: {fileID: 8242927069750423668}
+  - component: {fileID: 6970857178044929438}
+  - component: {fileID: 1176780446461608293}
   m_Layer: 0
-  m_Name: PlayerCam
+  m_Name: PlrCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4874833169480452058
+--- !u!4 &8242927069750423668
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1244616863319874897}
+  m_GameObject: {fileID: 178999307813193183}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -5}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8359925612299480206}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!20 &3599990333262930328
+--- !u!20 &6970857178044929438
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1244616863319874897}
+  m_GameObject: {fileID: 178999307813193183}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
@@ -66,7 +66,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 90
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -84,13 +84,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!114 &342269265678149903
+--- !u!114 &1176780446461608293
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1244616863319874897}
+  m_GameObject: {fileID: 178999307813193183}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -143,6 +143,7 @@ GameObject:
   - component: {fileID: 4696183232697244388}
   - component: {fileID: 4714666402725950283}
   - component: {fileID: 2070050053835446586}
+  - component: {fileID: 6036266899261962360}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -163,7 +164,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4874833169480452058}
+  - {fileID: 8242927069750423668}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4210697983748069743
@@ -275,7 +276,7 @@ MonoBehaviour:
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 3599990333262930328}
+  m_Camera: {fileID: 6970857178044929438}
 --- !u!114 &4714666402725950283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,7 +295,7 @@ MonoBehaviour:
   m_currentState: {fileID: 0}
   m_previousStateType: {fileID: 0}
   m_initialState: {fileID: 11400000, guid: 061fde98d5ba9a9409dfac70cb69163e, type: 2}
-  m_input: {fileID: 0}
+  m_playerCamera: {fileID: 8242927069750423668}
 --- !u!143 &2070050053835446586
 CharacterController:
   m_ObjectHideFlags: 0
@@ -320,3 +321,26 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6036266899261962360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3450910803962350807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0245f2d60854fe478ee641dfee9fabb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::Player.Player
+  m_moveActionName: Move
+  m_lookActionName: Look
+  m_sprintActionName: Sprint
+  m_crouchActionName: Crouch
+  m_playerInput: {fileID: 0}
+  <MoveDirection>k__BackingField: {x: 0, y: 0}
+  <LookDirection>k__BackingField: {x: 0, y: 0}
+  <IsSprinting>k__BackingField: 0
+  <IsCrouching>k__BackingField: 0
+  m_camSensitivity: 0
+  m_camVerticalRotation: 0

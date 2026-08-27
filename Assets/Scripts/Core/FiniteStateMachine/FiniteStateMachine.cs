@@ -21,23 +21,6 @@ namespace FSM
         [SerializeField] protected FSM_State m_previousStateType;
         [Space]
         [SerializeField] protected FSM_State m_initialState;
-
-        // Return current type of state
-        //public FSM_State.StateType CurrentStateType
-        //{
-        //    get
-        //    {
-        //        if (m_currentState == null)
-        //        {
-        //            return FSM_State.StateType.None;
-        //        }
-        //        else
-        //        {
-        //            return m_currentState.TypeOfState;
-        //        }
-        //    }
-        //}
-
         public int CurrentStateId
         {
             get
@@ -103,21 +86,8 @@ namespace FSM
                     Debug.Log(transition);
                 }
 
-                FSM_State transitionToState;
-
-                //if we have a reausable state that we can transition to, use that
-                if (m_reusableStateDictionary != null &&
-                    m_reusableStateDictionary.StateDictionary.ContainsKey(transition.TransitionTo.GetStateId()))
-                {
-                    transitionToState = m_reusableStateDictionary.StateDictionary[transition.TransitionTo.GetStateId()];
-                }
-                else
-                {
-                    //otherwise, create a new state with state factory
-                    transitionToState = Factory.CreateState(transition.TransitionTo.GetStateId(), context);
-                }
-
-                ChangeToState(transitionToState);
+                // NOW: transition has ref to state obj to transition to, so we can skip the dictionary/factory completely
+                ChangeToState(transition.TransitionTo);
             }
         }
 
@@ -182,7 +152,7 @@ namespace FSM
                     return;
                 }
 
-                Debug.Log($"{m_currentState.ToString()}: {m_currentState.GetStateId()}");
+                //Debug.Log($"New State: {m_currentState.ToString()}|| Id: {m_currentState.GetStateId()}");
             }
         }
 

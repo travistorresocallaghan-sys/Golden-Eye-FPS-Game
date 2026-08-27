@@ -66,6 +66,10 @@ namespace FSM
                 }
             }
 
+            // Clean up transitions if transitioning
+            if (highestPrioritySuccess != null)
+                CleanUpTransitions(context);
+
             // Return the highest priority transition thats successful (defaults to null)
             return highestPrioritySuccess;
         }
@@ -76,6 +80,10 @@ namespace FSM
 
             foreach (Transition transition in m_transitions)
             {
+                // Ignore already initialized transitions
+                if (transition.IsInitialized)
+                    continue;
+
                 bool success = transition.Initialize(context);
                 if (success == false)
                     totalSuccess = false;
@@ -83,7 +91,18 @@ namespace FSM
 
             return totalSuccess;
         }
-        
+
+        //////////////////////////
+        // CleanUpTransitions() - Clean up all transitions. Context gives plr data. Used after transitioning.
+        //////////////////////////
+        private void CleanUpTransitions(FiniteStateMachine.Context context)
+        { 
+            foreach (Transition transition in m_transitions)
+            {
+                transition.CleanUp(context);
+            }
+        }
+
         #region State Id Functions
 
         protected int GenerateStateId()

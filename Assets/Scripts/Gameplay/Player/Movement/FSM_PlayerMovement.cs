@@ -1,4 +1,5 @@
 using FSM;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,22 +9,22 @@ namespace Player
     {
         [Header("References")]
         [SerializeField] private PlayerContext m_context;
+        [SerializeField] private Transform m_playerCamera;
 
         /////////////////////////////////////////
         // Awake() - initializes the state machine
         /////////////////////////////////////////
         private void Awake()
         {
-            //initialize context, since for this class we reuse one context
+            // Initialize context, since for this class we reuse one context
             m_context = new PlayerContext();
             m_context.m_owner = this.gameObject;
+            m_context.m_camTransform = m_playerCamera;
 
+            // Add components
             this.TryGetComponent(out m_context.m_animator);
             this.TryGetComponent(out m_context.m_charController);
-
-            // This will need to happen AFTER input is set up by gameplay manager
-            //this.TryGetComponent(out m_input);
-            //m_context.m_inputDevice = m_input.devices[0];
+            this.TryGetComponent(out m_context.m_player);
 
             InitializeStateMachine();
         }
@@ -55,10 +56,10 @@ namespace Player
                 return;
             }
 
-            //initiazes a dictionary of all state references set in editor
+            // Initiazes a dictionary of all state references set in editor
             m_reusableStateDictionary.InitializeDictionary();
 
-            //initialize and enter initial state
+            // Initialize and enter initial state
             m_currentState = m_reusableStateDictionary.StateDictionary[m_initialState.GetStateId()];
 
             // Initilize current state if not yet initalized
@@ -72,6 +73,7 @@ namespace Player
         public void SetInputDevice(InputDevice playerDevice)
         {
             m_context.m_inputDevice = playerDevice;
+            m_context.m_player.PlayerInputDevice = playerDevice;
         }
 
         /////////////////////////////////////////
@@ -88,6 +90,8 @@ namespace Player
             public CharacterController m_charController;
             public Animator m_animator;
             public InputDevice m_inputDevice;
+            public Player m_player;
+            public Transform m_camTransform;
         }
 
     }
